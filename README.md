@@ -4,6 +4,15 @@ A beginner-friendly full-stack web application built using **pure Core Java** (n
 
 ---
 
+## Online Deployment & Database Links
+
+- **GitHub Repository:** https://github.com/shreyassm2007/daily_expenses_monitor
+- **Railway Project:** https://railway.com/project/628ce1c6-c74b-42e3-babb-044bf8092f68
+- **Direct MySQL Database Data View (Railway Dashboard):** https://railway.com/project/628ce1c6-c74b-42e3-babb-044bf8092f68/service/2ac1a064-480d-4226-98bf-40b5f01a03e4?environmentId=9e2ff950-3129-4489-a0d0-b29fc24819eb
+- **Online Database Web UI (Adminer):** https://database-viewer-production-15a9f579.up.railway.app *(log in with the Railway `MySQL` service credentials; database: `expense_monitor`)*
+
+---
+
 ## Technology Stack
 
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript, Chart.js
