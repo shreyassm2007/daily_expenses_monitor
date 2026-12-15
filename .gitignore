@@ -1,0 +1,5 @@
+# Ignore compiled output and local database credentials
+out/
+out-test/
+config/db.properties
+.env

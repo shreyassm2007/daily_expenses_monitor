@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Expenses - Daily Expense Monitor</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="app-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu">&#9776;</button>
+                    <div>
+                        <h1 class="page-title">All Expenses</h1>
+                        <p class="page-subtitle">Search, filter, edit, or delete your expense records</p>
+                    </div>
+                </div>
+                <a href="/add-expense.html" class="btn btn-primary">+ Add Expense</a>
+            </header>
+
+            <div id="expensesAlert" class="alert hidden"></div>
+
+            <section class="card">
+                <form id="filterForm" class="filter-bar">
+                    <div>
+                        <label for="searchKeyword">Search</label>
+                        <input type="text" id="searchKeyword" placeholder="Description or payment...">
+                    </div>
+                    <div>
+                        <label for="filterCategory">Category</label>
+                        <select id="filterCategory"></select>
+                    </div>
+                    <div>
+                        <label for="startDate">From Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div>
+                        <label for="endDate">To Date</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="actions-row">
+                        <button type="submit" class="btn btn-primary">Filter</button>
+                        <button type="button" id="resetFilterBtn" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+
+                <div class="card-header" style="margin-bottom: 12px;">
+                    <span id="filteredCount" class="page-subtitle">0 transactions</span>
+                    <strong>Filtered Total: <span id="filteredTotal" class="amount-cell">₹0.00</span></strong>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Payment Method</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading expenses...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div id="editModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="card-title">Edit Expense</h2>
+                <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+            </div>
+
+            <div id="editModalAlert" class="alert hidden"></div>
+
+            <form id="editExpenseForm" novalidate>
+                <input type="hidden" id="editExpenseId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editAmount">Amount</label>
+                        <input type="number" id="editAmount" step="0.01" min="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editCategory">Category</label>
+                        <select id="editCategory" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDate">Date</label>
+                        <input type="date" id="editDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editPaymentMethod">Payment Method</label>
+                        <select id="editPaymentMethod" required></select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="editDescription">Description</label>
+                        <input type="text" id="editDescription" maxlength="255" required>
+                    </div>
+                </div>
+
+                <div class="actions-row" style="justify-content: flex-end;">
+                    <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/expenses.js"></script>
+</body>
+</html>

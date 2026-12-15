@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Daily Expense Monitor</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="app-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu">&#9776;</button>
+                    <div>
+                        <h1 class="page-title">Expense Reports</h1>
+                        <p class="page-subtitle">Daily, weekly, monthly, and category-wise spending analysis</p>
+                    </div>
+                </div>
+                <div class="actions-row">
+                    <select id="reportMonth" aria-label="Select Month" style="width: auto;"></select>
+                    <select id="reportYear" aria-label="Select Year" style="width: auto;"></select>
+                </div>
+            </header>
+
+            <div id="reportsAlert" class="alert hidden"></div>
+
+            <section class="cards-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Daily Expenses (Today)</div>
+                    <div id="reportDailyTotal" class="stat-value expense">₹0.00</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Weekly Expenses (Last 7 Days)</div>
+                    <div id="reportWeeklyTotal" class="stat-value expense">₹0.00</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Monthly Expenses (Selected)</div>
+                    <div id="reportMonthlyTotal" class="stat-value expense">₹0.00</div>
+                </div>
+            </section>
+
+            <section class="charts-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Category-Wise Spending (Pie Chart)</h2>
+                    </div>
+                    <div class="chart-box">
+                        <p id="pieEmptyMessage" class="empty-state" style="display: none;"></p>
+                        <canvas id="categoryPieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Spending Trend (Bar Chart)</h2>
+                        <div class="tab-group">
+                            <button type="button" class="tab-btn active" data-bar-mode="daily">Daily</button>
+                            <button type="button" class="tab-btn" data-bar-mode="weekly">Weekly</button>
+                            <button type="button" class="tab-btn" data-bar-mode="monthly">Monthly</button>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <p id="barEmptyMessage" class="empty-state" style="display: none;"></p>
+                        <canvas id="expenseBarChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Category Breakdown Table</h2>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Total Spent</th>
+                                <th>Share</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/reports.js"></script>
+</body>
+</html>

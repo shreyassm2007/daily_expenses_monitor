@@ -1,0 +1,5 @@
+config/db.properties
+out/
+out-test/
+.git/
+.env

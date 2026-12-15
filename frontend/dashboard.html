@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Daily Expense Monitor</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="app-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu">&#9776;</button>
+                    <div>
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle">Overview of your daily and monthly expenses</p>
+                    </div>
+                </div>
+                <a href="/add-expense.html" class="btn btn-primary">+ Add Expense</a>
+            </header>
+
+            <div id="dashboardError" class="alert hidden"></div>
+            <div id="budgetWarning" class="alert hidden"></div>
+
+            <section class="cards-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Today's Expenses</div>
+                    <div id="todayTotal" class="stat-value expense">₹0.00</div>
+                    <div class="stat-note">Spent today</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">This Month's Expenses</div>
+                    <div id="monthTotal" class="stat-value expense">₹0.00</div>
+                    <div class="stat-note">Current month total</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Transactions</div>
+                    <div id="totalTransactions" class="stat-value">0</div>
+                    <div class="stat-note">All recorded expenses</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Monthly Budget</div>
+                    <div id="monthlyBudget" class="stat-value">₹0.00</div>
+                    <div id="budgetNote" class="stat-note">Set one in the Budget page</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Remaining Budget</div>
+                    <div id="remainingBudget" class="stat-value budget-remaining">₹0.00</div>
+                    <div id="remainingNote" class="stat-note">Available to spend</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Transactions</h2>
+                    <a href="/expenses.html" class="btn btn-secondary btn-sm">View All</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Payment Method</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTransactionsBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading transactions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
